@@ -97,7 +97,7 @@ int main(void)
     int pos = 0;
     printf("\n========== 学号：2026104402  姓名：王珽沣 ==========\n");
     printf("========== 实验二  二叉树的表示与实现 ==========\n");
-    printf("本次实验示例含9个结点：ABDH##I##E##C#FG###\n");
+    printf("本次实验示例含10个结点：ABDH##I##E##CFJ###G##\n");
     printf("请输入先序扩展序列（# 表示空子树，输入结束后回车）：\n");
     /* 先读取一整行，回车后在字符串内递归构造，不再等待下一行。 */
     if (fgets(sequence, sizeof(sequence), stdin) == NULL) {
