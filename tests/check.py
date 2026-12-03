@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def run(exe, data, success=True):
-    result = subprocess.run([str(exe)], input=data, text=True, capture_output=True)
+    result = subprocess.run([str(exe)], input=data, text=True, capture_output=True, timeout=5)
     assert (result.returncode == 0) == success, result.stderr
     return result.stdout
 
@@ -83,6 +83,25 @@ int main(void) {
             assert f"{label}：{value}\n" in output, output
     run(build / "tree", "AB#\n", False)
     run(build / "tree", "A###\n", False)
+    run(build / "tree", "   \n", False)
+    run(build / "tree", "A" * 1024 + "\n", False)
+    run(build / "tree", " A # # \n")
+    # 保持标准输入打开，验证回车后就结束，而非依赖EOF。
+    for data, expected_code in [("AB#\n", 1), ("A##\n", 0), ("\n", 1)]:
+        process = subprocess.Popen([str(build / "tree")], stdin=subprocess.PIPE,
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        try:
+            process.stdin.write(data)
+            process.stdin.flush()
+            assert process.wait(timeout=3) == expected_code
+        finally:
+            if process.poll() is None:
+                process.kill()
+                process.wait()
+            process.stdin.close()
+            process.stdout.close()
+            process.stderr.close()
+
 
     connected = "5 7\n0 1 2\n0 2 4\n1 2 1\n1 3 5\n2 3 3\n2 4 6\n3 4 2\n"
     output = run(build / "graph", connected)
