@@ -69,6 +69,7 @@ int main(void) {
     run(build / "list_check", "")
 
     for data, preorder, inorder, postorder, stats in [
+        ("ABDH##I##E##C#FG###\n", "A B D H I E C F G", "H D I B E A C G F", "H I D E B G F C A", (4, 9, 4, 2)),
         ("ABD##E##C#F##\n", "A B D E C F", "D B E A C F", "D E B F C A", (3, 6, 3, 1)),
         ("#\n", "", "", "", (0, 0, 0, 0)),
         ("A##\n", "A", "A", "A", (1, 1, 1, 0)),
